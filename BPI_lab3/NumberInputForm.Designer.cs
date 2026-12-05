@@ -50,7 +50,6 @@ namespace BPI_lab3
             tableLayoutPanel1.Controls.Add(btnCancel, 1, 3);
             tableLayoutPanel1.Controls.Add(label1, 1, 1);
             tableLayoutPanel1.Controls.Add(numericUpDown1, 1, 2);
-            tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 5;
@@ -59,13 +58,14 @@ namespace BPI_lab3
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Size = new Size(486, 287);
+            tableLayoutPanel1.Size = new Size(429, 185);
             tableLayoutPanel1.TabIndex = 0;
+            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
             // 
             // btnOK
             // 
             btnOK.Dock = DockStyle.Right;
-            btnOK.Location = new Point(285, 155);
+            btnOK.Location = new Point(243, 104);
             btnOK.Name = "btnOK";
             btnOK.Size = new Size(75, 23);
             btnOK.TabIndex = 1;
@@ -76,7 +76,7 @@ namespace BPI_lab3
             // btnCancel
             // 
             btnCancel.Dock = DockStyle.Left;
-            btnCancel.Location = new Point(124, 155);
+            btnCancel.Location = new Point(110, 104);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(75, 23);
             btnCancel.TabIndex = 0;
@@ -89,25 +89,25 @@ namespace BPI_lab3
             label1.AutoSize = true;
             tableLayoutPanel1.SetColumnSpan(label1, 2);
             label1.Dock = DockStyle.Fill;
-            label1.Location = new Point(124, 105);
+            label1.Location = new Point(110, 54);
             label1.Name = "label1";
-            label1.Size = new Size(236, 15);
+            label1.Size = new Size(208, 15);
             label1.TabIndex = 2;
-            label1.Text = "Enter the number of articles";
+            label1.Text = "Enter the number of articles (max 100)";
             // 
             // numericUpDown1
             // 
             tableLayoutPanel1.SetColumnSpan(numericUpDown1, 2);
             numericUpDown1.Dock = DockStyle.Fill;
-            numericUpDown1.Location = new Point(124, 123);
+            numericUpDown1.Location = new Point(110, 72);
             numericUpDown1.Margin = new Padding(3, 3, 3, 6);
             numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(236, 23);
+            numericUpDown1.Size = new Size(208, 23);
             numericUpDown1.TabIndex = 3;
             // 
             // NumberInputForm
             // 
-            ClientSize = new Size(486, 287);
+            ClientSize = new Size(429, 185);
             Controls.Add(tableLayoutPanel1);
             Name = "NumberInputForm";
             tableLayoutPanel1.ResumeLayout(false);
