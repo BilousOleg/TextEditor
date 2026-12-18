@@ -45,9 +45,27 @@ namespace BPI_lab3
         {
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                currentFilePath = saveFileDialog.FileName;
-                File.WriteAllText(currentFilePath,source.Text,Encoding.UTF8);
-                filename.Text = Path.GetFileName(currentFilePath);
+                string path = saveFileDialog.FileName;
+
+                try
+                {
+                    IFileFactory factory = GetFactory(path);
+                    IFileSaver saver = factory.CreateSaver();
+
+                    saver.Save(source.Text, path);
+
+                    currentFilePath = path;
+                    this.Text = Path.GetFileName(currentFilePath);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "Error while saving file: " + ex.Message,
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
             }
         }
 
@@ -59,7 +77,22 @@ namespace BPI_lab3
                 return;
             }
 
-            File.WriteAllText(currentFilePath,source.Text,Encoding.UTF8);
+            try
+            {
+                IFileFactory factory = GetFactory(currentFilePath);
+                IFileSaver saver = factory.CreateSaver();
+
+                saver.Save(source.Text, currentFilePath);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error while saving file: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
 
         private void openFileDialog_FileOk(object sender, CancelEventArgs e)
@@ -68,17 +101,20 @@ namespace BPI_lab3
 
             try
             {
-                string text = File.ReadAllText(fullPathname, Encoding.UTF8);
+                IFileFactory factory = GetFactory(fullPathname);
+                IFileLoader loader = factory.CreateLoader();
 
-                source.Text = text;
+                source.Text = loader.Load(fullPathname);
+
                 currentFilePath = fullPathname;
-                filename.Text = Path.GetFileName(fullPathname);
-                statistics.Clear();
+                this.Text = Path.GetFileName(currentFilePath);
+
+                statistics.Text = "";
             }
-            catch (IOException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Could not open file: {ex.Message}",
+                    "Could not open file: " + ex.Message,
                     "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
@@ -574,6 +610,30 @@ namespace BPI_lab3
                         MessageBoxIcon.Error
                     );
                 }
+            }
+        }
+
+        //
+        private IFileFactory GetFactory(string path)
+        {
+            string extension = Path.GetExtension(path).ToLowerInvariant();
+
+            switch (extension)
+            {
+                case ".html":
+                case ".htm":
+                    return new HTMLFactory();
+
+                case ".txt":
+                    return new TXTFactory();
+
+                case ".bin":
+                    return new BINFactory();
+
+                default:
+                    throw new NotSupportedException(
+                        $"Формат файла {extension} не поддерживается."
+                    );
             }
         }
     }

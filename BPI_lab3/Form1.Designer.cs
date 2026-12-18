@@ -261,7 +261,13 @@
             // saveFileDialog
             // 
             saveFileDialog.DefaultExt = "txt";
-            saveFileDialog.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+            saveFileDialog.AddExtension = true;
+            saveFileDialog.Filter =
+                "All supported files (*.txt;*.html;*.bin)|*.txt;*.html;*.bin|" +
+                "Text files (*.txt)|*.txt|" +
+                "HTML files (*.html)|*.html|" +
+                "Binary files (*.bin)|*.bin|" +
+                "All files (*.*)|*.*";
             // 
             // Form1
             // 
