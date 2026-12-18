@@ -11,10 +11,12 @@ namespace BPI_lab3
     public partial class Form1 : Form
     {
         private string currentFilePath = null;
+        private TextEditorSubject textEditorSubject = new TextEditorSubject();
 
         public Form1()
         {
             InitializeComponent();
+            textEditorSubject.Subscribe(new RealNumberObserver());
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -54,6 +56,13 @@ namespace BPI_lab3
 
                     saver.Save(source.Text, path);
 
+                    MessageBox.Show(
+                        "Data in file updated.",
+                        "Saving",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
                     currentFilePath = path;
                     this.Text = Path.GetFileName(currentFilePath);
                 }
@@ -83,6 +92,13 @@ namespace BPI_lab3
                 IFileSaver saver = factory.CreateSaver();
 
                 saver.Save(source.Text, currentFilePath);
+
+                MessageBox.Show(
+                    "Data in file updated.",
+                    "Saving",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
             }
             catch (Exception ex)
             {
@@ -436,7 +452,7 @@ namespace BPI_lab3
 
             source.Text = result.ToString();
 
-            if (!string.IsNullOrWhiteSpace(filename.Text) && 
+            if (!string.IsNullOrWhiteSpace(filename.Text) &&
                 !string.IsNullOrWhiteSpace(source.Text))
             {
                 CalculateStatistics(source.Text);
@@ -447,7 +463,6 @@ namespace BPI_lab3
         {
             public string Title { get; set; }
             public string Url { get; set; }
-            //public string ImageUrl { get; set; }
             public string Description { get; set; }
             public string Date { get; set; }
         }
@@ -634,6 +649,36 @@ namespace BPI_lab3
                     throw new NotSupportedException(
                         $"Формат файла {extension} не поддерживается."
                     );
+            }
+        }
+
+        private void Source_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                saveFile_Click(sender, e);
+            }
+
+            int position = source.SelectionStart;
+
+            if (position == 0)
+                return;
+
+            char lastChar = source.Text[position - 1];
+
+            if (!char.IsWhiteSpace(lastChar) && !char.IsPunctuation(lastChar))
+                return;
+
+            string textBeforeSeparator = source.Text.Substring(0, position - 1);
+
+            Match match = Regex.Match(
+                textBeforeSeparator,
+                @"[-+]?\d+(?:[.,]\d+)?$"
+            );
+
+            if (match.Success)
+            {
+                textEditorSubject.Notify(match.Value);
             }
         }
     }

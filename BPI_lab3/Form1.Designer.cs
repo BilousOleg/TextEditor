@@ -66,8 +66,8 @@
             tableLayoutPanel1.Controls.Add(menuStrip1, 0, 0);
             tableLayoutPanel1.Controls.Add(source, 0, 2);
             tableLayoutPanel1.Controls.Add(filename, 1, 1);
-            tableLayoutPanel1.Controls.Add(statistics, 2, 2);
             tableLayoutPanel1.Controls.Add(currentFile, 0, 1);
+            tableLayoutPanel1.Controls.Add(statistics, 2, 2);
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 3;
@@ -214,10 +214,12 @@
             source.Location = new Point(11, 68);
             source.Margin = new Padding(11, 3, 25, 3);
             source.Multiline = true;
+            source.AcceptsReturn = true;
             source.Name = "source";
             source.ScrollBars = ScrollBars.Vertical;
             source.Size = new Size(500, 366);
             source.TabIndex = 3;
+            source.KeyUp += Source_KeyUp;
             // 
             // filename
             // 
@@ -261,13 +263,7 @@
             // saveFileDialog
             // 
             saveFileDialog.DefaultExt = "txt";
-            saveFileDialog.AddExtension = true;
-            saveFileDialog.Filter =
-                "All supported files (*.txt;*.html;*.bin)|*.txt;*.html;*.bin|" +
-                "Text files (*.txt)|*.txt|" +
-                "HTML files (*.html)|*.html|" +
-                "Binary files (*.bin)|*.bin|" +
-                "All files (*.*)|*.*";
+            saveFileDialog.Filter = "All supported files (*.txt;*.html;*.bin)|*.txt;*.html;*.bin|Text files (*.txt)|*.txt|HTML files (*.html)|*.html|Binary files (*.bin)|*.bin|All files (*.*)|*.*";
             // 
             // Form1
             // 
